@@ -1,0 +1,17 @@
+[Unit]
+Description=LG TV Controller API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=user
+WorkingDirectory=/home/user/lgtv-api
+ExecStart=/home/user/.local/bin/uvicorn main:app --host 0.0.0.0 --port 2354
+Restart=always
+RestartSec=5
+Environment=PATH=/home/user/.local/bin:/usr/bin:/bin
+Environment=PYTHONPATH=/home/user/lgtv-api
+
+[Install]
+WantedBy=multi-user.target
